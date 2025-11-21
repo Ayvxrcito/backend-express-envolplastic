@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Instalando dependencias..."
+      - npm install
+      - npm install jest --save-dev
+  build:
+    commands:
+      - echo "Ejecutando pruebas..."
+      - npm test
+      - echo "Build completado en `date`"
+  post_build:
+    commands:
+      - echo "Empaquetando aplicación..."
+      - zip -r backend_express_envolplastic_api.zip . -x "node_modules/*" "*.git*" "*.env"
+artifacts:
+  files:
+    - backend_express_envolplastic_api.zip
+  discard-paths: no
